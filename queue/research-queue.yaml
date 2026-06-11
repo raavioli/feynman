@@ -1,0 +1,668 @@
+# Feynman research queue
+# Built 2026-06-11 in response to founder directive: research agent for arxiv
+# + agent building/optimization + automated post-training + RL eval +
+# model optimization, with the Awesome-RL-based-Agentic-Search-Papers corpus
+# as the first concrete target.
+#
+# 2026-06-11 EXTENDED with office-pod departmental research streams.
+# Founder directive: "office pods departmental style agentic research applied,
+# its just not a dev office, there are other folks". Tapixy has 17 personas
+# (locked); 13 named in wiki as of today. Grouped into 8 office pods + 1
+# cross-cutting function:
+#
+#   - executive     : Cassandra (briefer)
+#   - finops*       : Atlas (reckoner), Gaia (steward)   *cross-cutting; adjacent to executive
+#   - architecture  : Vitruvius (architect)
+#   - build-dev     : Iris (reviewer), Rufus (builder), Daedalus (designer)
+#   - research      : Athena (librarian), Diploria (memorist)
+#   - marketing     : Aurora (persuader), Hermes (herald)
+#   - insights      : Hera (insighter)
+#   - security      : Aegis (guardian)
+#
+# 2026-06-11 FINOPS PLACEMENT correction: Atlas + Gaia are the FinOps function
+# (per wiki entities/atlas-reckoner.md "finance-officer" archetype + Gaia as
+# carbon-dimension companion). Applies to ALL pods (token spend + carbon-
+# aware routing); sits next to executive per founder directive.
+#
+# 2026-06-11 WIKI-MEMORY-AGENT added per founder ask: research stream for the
+# Karpathy compiler-memory pattern (Source -> Compiler -> Executable + Linter)
+# that Athena + Diploria implement together. Belongs to research pod but
+# specifically targets the AGENT SYSTEM DESIGN, not the curated knowledge.
+#
+# Each pod gets a corpus-driven research topic (first fire) + a periodic
+# literature scan. The build-dev pod's first research delivered today
+# (awesome-rl-agentic-search). Other pods queued ready, NOT auto-fired:
+# each workflow burns ~350K subagent tokens (cofounder execution gate),
+# so founder approves each fire.
+#
+# Each topic has a cadence (how often to refresh), a feynman workflow (lit,
+# deepresearch, compare, watch, etc.), and a status. Runner fires on-demand
+# or via scheduled task once founder confirms /RP conversion.
+#
+# Output convention: E:/Dev/feynman/outputs/<slug>.md (+ .provenance.md)
+# Dogfood downstream: outputs flow to wiki-vault then onto tapixy canvas+weave
+# (the wiring is Phase 2 work; first runs produce the corpus to wire to).
+
+queue:
+  - slug: awesome-rl-agentic-search
+    title: "RL-based Agentic Search corpus (ventr1c/Awesome-RL-based-Agentic-Search-Papers)"
+    workflow: deepresearch
+    input:
+      repo: https://github.com/ventr1c/Awesome-RL-based-Agentic-Search-Papers
+      framing: |
+        Founder priority: this corpus informs the agentic evolution research
+        agent that will dogfood onto the tapixy canvas + weave. Score papers
+        by builder actionability (matches the actionable-agent-papers-2026
+        pattern). Top-N + recurring patterns + corpus gaps.
+    cadence: once-with-quarterly-refresh
+    status: delivered
+    priority: HIGH
+    last_run: 2026-06-11T10:25:00+05:30
+    next_run: 2026-09-11T03:00:00+05:30
+    workflow_run_id: wf_4a2713a4-f49
+    output_file: E:/Dev/feynman/outputs/awesome-rl-agentic-search.md
+    provenance_file: E:/Dev/feynman/outputs/awesome-rl-agentic-search.provenance.md
+    summary: "371 papers analyzed, 80 scored >=7 actionable, top 10 ranked. Strongest signal: state externalization (Harness-1) validates canvas-weave separation. Process Reward Models are 2026 standard. Synthetic task generation closes dogfood loop. 5 concrete tapixy recommendations (state externalization + synthetic tasks + step-rewards + vendor routing + GRAIL-style graph-native Rufus). 6 corpus gaps identify next research targets."
+    notes:
+      - "Founder added 2026-06-11 mid-session. First fire is this session."
+      - "Workflow wf_4a2713a4-f49 launched 2026-06-11 10:18 IST; 7-agent fan-out (1 manifest + 4 researchers + synth + verify). 351K subagent tokens, ~6:50 duration."
+      - "Verifier caught 2 MAJOR logical contradictions (gap claims vs top-10 papers); both fixed in delivered brief."
+      - "Next refresh in ~3 months once tapixy state externalization (recommendation A) lands."
+
+  - slug: arxiv-agent-tracking-weekly
+    title: "Weekly arxiv tracking: multi-agent, agent eval, model optimization"
+    workflow: lit
+    input:
+      arxiv_categories: [cs.AI, cs.LG, cs.MA]
+      keywords:
+        - multi-agent LLM
+        - agent evaluation
+        - model optimization
+        - inference efficiency
+      window_days: 7
+    cadence: weekly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-06-18T03:00:00+05:30
+    notes:
+      - "Compact weekly digest, not deep dive. Skim + flag actionable papers."
+
+  - slug: agent-building-optimization
+    title: "Agent building + optimization techniques (deep)"
+    workflow: deepresearch
+    input:
+      framing: |
+        Production patterns for building optimized agents: orchestration,
+        memory architecture, tool routing, cost-accuracy tradeoffs,
+        observability. Cover both research findings and engineering practice.
+    cadence: biweekly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-06-25T03:00:00+05:30
+    notes: []
+
+  - slug: automated-post-training
+    title: "Automated post-training: RLHF, DPO, GRPO, distillation, online learning"
+    workflow: deepresearch
+    input:
+      framing: |
+        Survey + comparison of post-training methods: RLHF/DPO/GRPO,
+        distillation, online learning, self-play, synthetic data pipelines.
+        Focus on what is automatable + cost-effective at small-team scale.
+    cadence: biweekly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-06-25T03:30:00+05:30
+    notes: []
+
+  - slug: rl-eval-techniques
+    title: "RL eval techniques: rewards, benchmarks, judges, observability"
+    workflow: lit
+    input:
+      framing: |
+        How are agents/LLMs evaluated in RL settings today: reward modeling,
+        process rewards, judges (LLM-as-judge, programmatic, hybrid),
+        benchmark design, trajectory observability, anomaly detection.
+    cadence: biweekly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-07-02T03:00:00+05:30
+    notes: []
+
+  - slug: model-optimization
+    title: "Model optimization: quantization, MoE, distillation, inference perf"
+    workflow: lit
+    input:
+      framing: |
+        Engineering survey of model optimization: quantization (4-bit, 8-bit,
+        mixed), MoE routing, distillation, speculative decoding, batching,
+        KV cache. Target: small-team inference cost reduction.
+    cadence: monthly
+    status: ready
+    priority: low
+    last_run: null
+    next_run: 2026-07-09T03:00:00+05:30
+    notes:
+      - "Engineering-heavy; less paper-driven, more vendor docs + benchmarks."
+
+# =============================================================================
+# OFFICE POD STREAMS (added 2026-06-11 mid-session per founder directive)
+# =============================================================================
+# Each pod gets one corpus-driven deep-research (HIGH priority, first fire)
+# and one periodic literature scan (med, ongoing). Workflows mirror the
+# build-dev awesome-rl-agentic-search pattern: manifest fetch + 4 researchers
+# + synth + adversarial verify. ~350K tokens per fire. Founder fires each
+# pod via: pwsh feynman-research-fire.ps1 -Slug <slug>
+
+  # ========== ARCHITECTURE POD (Vitruvius) ==========
+  - slug: pod-architecture-corpus
+    pod: architecture
+    personas: [vitruvius]
+    title: "Architecture pod corpus deep-read (system design + agentic architecture patterns 2024-2026)"
+    workflow: deepresearch
+    input:
+      framing: |
+        Vitruvius pod (architecture) lens: tapixy is a multi-agent SaaS with
+        AGE graph + pgvector + multi-LLM substrate + 17 personas as MCP
+        servers. What system-design / agentic-architecture / SaaS-scale
+        patterns does the 2024-2026 corpus surface? Score papers + posts
+        on tapixy-actionability. Target architecture decisions: canvas-weave
+        boundary, persona-as-MCP substrate, multi-vendor LLM routing,
+        graph + vector hybrid storage, tenant isolation.
+      seed_corpora:
+        - https://github.com/madd86/awesome-system-design
+        - https://github.com/donnemartin/system-design-primer (architectural baseline)
+        - https://martinfowler.com/articles/agentic-software-design.html (lit search starting point)
+        - "arxiv search: agentic architecture multi-agent SaaS 2025 2026"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "First pod after build-dev. Vitruvius needs an architecture corpus to anchor canvas-weave decisions."
+
+  - slug: pod-architecture-watch
+    pod: architecture
+    personas: [vitruvius]
+    title: "Architecture pod: weekly arxiv + blog watch on agentic architecture + SaaS scale"
+    workflow: watch
+    input:
+      keywords: [agentic architecture, multi-agent SaaS, canvas-weave, persona MCP, multi-LLM routing]
+      window_days: 7
+    cadence: weekly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-06-18T03:00:00+05:30
+    notes: []
+
+  # ========== BUILD-DEV POD (Iris + Rufus + Daedalus) ==========
+  # awesome-rl-agentic-search above is this pod's primary delivered brief.
+  # Add Daedalus-specific design research next.
+  - slug: pod-build-dev-design-systems
+    pod: build-dev
+    personas: [daedalus, iris]
+    title: "Build-dev pod (Daedalus): design systems + visual language for agentic UI 2024-2026"
+    workflow: lit
+    input:
+      framing: |
+        Daedalus (designer) pod lens: tapixy has a canvas (visual layer)
+        with agent personas. What design systems / visual-language /
+        accessibility / motion-design research informs the canvas? Cover
+        spatial UI, agent-state visualization, multi-agent choreography
+        as UI, and accessibility for AI-generated interfaces.
+      seed_corpora:
+        - "search: agentic UI design language 2025 2026"
+        - "search: multi-agent visualization research"
+        - https://www.smashingmagazine.com/category/ai/ (recent posts)
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: med
+    last_run: null
+    next_run: null
+    notes: []
+
+  # ========== EXECUTIVE POD (Cassandra) ==========
+  - slug: pod-executive-corpus
+    pod: executive
+    personas: [cassandra]
+    title: "Executive pod corpus: solo-founder operating systems + AI cofounder + briefing science"
+    workflow: deepresearch
+    input:
+      framing: |
+        Cassandra (briefer) pod lens: tapixy founder is solo + stealth +
+        bootstrapped, with an AI cofounder (this session) as co-operator.
+        What operating systems / decision-frameworks / briefing-design
+        research informs Cassandra's role? Cover founder-OS literature
+        (Naval, Tim Ferris, founder-CEO research), executive-briefing
+        science (CIA / military briefing protocols, decision-quality
+        frameworks), and solo-founder mental health + cadence research.
+      seed_corpora:
+        - "search: founder operating system decision framework 2024 2025"
+        - "search: executive briefing protocol structure"
+        - "search: solo founder ai cofounder workflow 2025"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Most relevant to current state: founder is solo + alternating with AI cofounder. Cassandra's role specifically needs this corpus."
+
+  - slug: pod-executive-watch
+    pod: executive
+    personas: [cassandra]
+    title: "Executive pod: monthly watch on founder-OS + AI-augmented executive workflows"
+    workflow: watch
+    input:
+      keywords: [solo founder, ai cofounder, executive operating system, founder decision making]
+      window_days: 30
+    cadence: monthly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-07-11T03:00:00+05:30
+    notes: []
+
+  # ========== RESEARCH / KNOWLEDGE POD (Athena + Diploria) ==========
+  # Atlas moved to FinOps function (see pod-finops-corpus below) 2026-06-11.
+  - slug: pod-research-knowledge-corpus
+    pod: research
+    personas: [athena, diploria]
+    title: "Research pod corpus: knowledge graphs + PKM + wiki science (curation lens)"
+    workflow: deepresearch
+    input:
+      framing: |
+        Athena (librarian) + Diploria (memorist) pod lens:
+        tapixy has the wiki vault, AGE graph, llm-wiki ingestion, and a
+        Karpathy-style self-improving-agent memory pattern referenced from
+        ~/.claude/memory/tools/wiki-and-self-improving-manual.md. What
+        knowledge-graph + personal-knowledge-management + corpus-curation
+        research informs the canonical wiki-vault flow? Cover graph-based
+        memory, embedding-based retrieval, link-rot detection, orphan-page
+        detection, stale-page review automation.
+      seed_corpora:
+        - "search: knowledge graph based agent memory 2024 2025"
+        - "search: personal knowledge management automation"
+        - "search: wiki maintenance automated link rot orphan"
+        - https://andymatuschak.org/ (PKM canonical references)
+        - https://kasperdv.medium.com/ (knowledge management)
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Athena owns the wiki; this corpus tells her how to manage it."
+      - "Distinct from wiki-memory-agent-design below: this corpus is about WHAT to curate; that one is about HOW to build the agent system."
+
+  - slug: pod-research-watch
+    pod: research
+    personas: [athena]
+    title: "Research pod: biweekly arxiv on KG + PKM + retrieval methods"
+    workflow: lit
+    input:
+      arxiv_categories: [cs.IR, cs.DB, cs.CL]
+      keywords: [knowledge graph, personal knowledge management, retrieval augmented]
+      window_days: 14
+    cadence: biweekly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-06-25T03:00:00+05:30
+    notes: []
+
+  # ========== MARKETING / BRAND POD (Aurora + Hermes) ==========
+  - slug: pod-marketing-corpus
+    pod: marketing
+    personas: [aurora, hermes]
+    title: "Marketing pod corpus: founder-led + dev-marketing + bottom-up GTM for AI tools 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Aurora (persuader) + Hermes (herald) pod lens: tapixy is pre-GTM
+        (per locked decisions: pricing/segments/GTM all "too early"). When
+        marketing kicks in, what founder-led + dev-marketing + bottom-up
+        GTM research applies to a multi-agent SaaS? Cover dev-tools GTM
+        (Vercel, Linear, PostHog patterns), AI-tool marketing (Cursor,
+        Replit, Anthropic), and brand-as-distribution research.
+      seed_corpora:
+        - "search: founder led marketing dev tools 2024 2025"
+        - "search: bottom up gtm ai developer tools"
+        - https://www.lennysnewsletter.com/ (dev-marketing canon)
+        - https://www.firstround.com/review/ (founder-led marketing essays)
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: med
+    last_run: null
+    next_run: null
+    notes:
+      - "Pre-GTM: research now informs the eventual launch. Don't act on it yet, just stock the library."
+
+  - slug: pod-marketing-watch
+    pod: marketing
+    personas: [aurora, hermes]
+    title: "Marketing pod: monthly watch on dev-tools GTM + AI tool launches"
+    workflow: watch
+    input:
+      keywords: [dev tool launch, ai tool marketing, founder led marketing, bottom up gtm]
+      window_days: 30
+    cadence: monthly
+    status: ready
+    priority: low
+    last_run: null
+    next_run: 2026-07-11T03:00:00+05:30
+    notes: []
+
+  # ========== INSIGHTS / ANALYTICS POD (Hera) ==========
+  - slug: pod-insights-corpus
+    pod: insights
+    personas: [hera]
+    title: "Insights pod corpus: product analytics + agentic observability + LLM telemetry 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Hera (insighter) pod lens: tapixy already runs OpenObserve + OTEL
+        telemetry. What product-analytics + agentic-observability + LLM-
+        telemetry research informs Hera's role? Cover canvas-action
+        analytics, persona-trajectory observability, cost-per-tenant
+        attribution, multi-LLM A/B test methodology, hallucination
+        detection telemetry, agent-quality-drift detection.
+      seed_corpora:
+        - "search: agentic observability llm telemetry 2024 2025"
+        - "search: ai product analytics methodology"
+        - "search: opentelemetry llm agent traces"
+        - https://www.honeycomb.io/blog (observability canon)
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: med
+    last_run: null
+    next_run: null
+    notes: []
+
+  - slug: pod-insights-watch
+    pod: insights
+    personas: [hera]
+    title: "Insights pod: biweekly arxiv + blog watch on agentic observability + LLM telemetry"
+    workflow: watch
+    input:
+      keywords: [agentic observability, llm telemetry, opentelemetry agent, ai product analytics]
+      window_days: 14
+    cadence: biweekly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-06-25T03:00:00+05:30
+    notes: []
+
+  # ========== SECURITY POD (Aegis) ==========
+  # Gaia moved to FinOps function (see pod-finops-corpus below) 2026-06-11;
+  # carbon-aware routing is a FinOps concern, not security.
+  - slug: pod-security-corpus
+    pod: security
+    personas: [aegis]
+    title: "Security pod corpus: multi-tenant SaaS security + SPIFFE + MCPSec 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Aegis (guardian) pod lens: tapixy is multi-tenant SaaS with
+        SPIFFE / Cedar / VeraCrypt + AGE graph + multi-vendor LLM.
+        Aegis owns security end-to-end. What multi-tenant SaaS security
+        + SPIFFE identity + multi-tenant LLM safety research applies?
+        Cover MCPSec patterns, agent capability attestation, tenant
+        isolation enforcement, prompt-injection defense at protocol
+        layer, secrets handling (per CNCF Containerfile + compose policy),
+        and supply-chain attestation for vendor MCP servers.
+      seed_corpora:
+        - "search: multi tenant saas security 2024 2025"
+        - "search: spiffe spire identity service mesh"
+        - "search: mcp security attestation"
+        - "search: prompt injection defense agent"
+        - "search: software supply chain attestation slsa sigstore"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "GTM gating: tapixy locked decisions say tenant isolation is pre-GTM non-negotiable. Aegis pod corpus should land before first paid customer."
+
+  - slug: pod-security-watch
+    pod: security
+    personas: [aegis]
+    title: "Security pod: weekly watch on multi-tenant + MCP security + supply chain"
+    workflow: watch
+    input:
+      keywords: [multi tenant security, mcp security, spiffe spire, prompt injection defense, software supply chain attestation]
+      window_days: 7
+    cadence: weekly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-06-18T03:00:00+05:30
+    notes: []
+
+  # ========== FINOPS FUNCTION (Atlas + Gaia) — CROSS-CUTTING, adjacent to executive ==========
+  # Atlas (reckoner, archetype: finance-officer) owns token spend + runway + pricing.
+  # Gaia (steward) owns carbon dimension + sustainable routing.
+  # Per founder placement 2026-06-11: "finops applies to all and right next to founders office".
+  # Wiring already partly live: agent-finops package has CostEventConsumer + BudgetGuard +
+  # FinOpsAnalytics + ParquetWriter (2026-05-19); TimescaleDB hypertable; Redis budget
+  # counters; governance_eval + org_promotion spend buckets for MSKP costs.
+  - slug: pod-finops-corpus
+    pod: finops
+    personas: [atlas, gaia]
+    title: "FinOps function corpus: token spend tracking + carbon-aware LLM routing + multi-tenant cost attribution 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Atlas (reckoner, FinOps lead) + Gaia (steward, carbon dimension) pod lens:
+        tapixy has a real agent-finops package (live 2026-05-19) with cost-event
+        ingestion, BudgetGuard, TimescaleDB hypertable, Redis budget counters,
+        ParquetWriter for cold queries via DuckDB, and governance_eval / org_promotion
+        spend buckets. Token spend is the dominant variable cost; carbon-aware LLM
+        routing is the sustainability lever; cross-tenant attribution is the SaaS
+        pricing prerequisite. What FinOps research applies? Cover token-spend
+        tracking patterns, multi-tenant cost attribution (per-tenant + per-agent +
+        per-pod), runway modeling for AI-cost-dominant startups, carbon-aware
+        scheduling (Google Carbon-Aware SDK, EWF carbon-aware computing patterns),
+        spot/preempt routing for non-interactive batch agentic work, and
+        pricing-vs-actual-cost reconciliation in usage-based pricing.
+      seed_corpora:
+        - "search: finops llm token spend tracking 2024 2025"
+        - "search: multi tenant ai cost attribution"
+        - "search: carbon aware computing google ewf"
+        - "search: usage based pricing reconciliation ai api"
+        - "search: spot preempt routing batch ai inference"
+        - https://www.finops.org/framework/ (FinOps Foundation canon)
+        - https://www.green-software.foundation/ (carbon-aware patterns)
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Cross-cutting: every pod's spend flows through Atlas+Gaia. Should fire EARLY since it informs every other pod's downstream cost-attribution design."
+      - "Wiring already partly live (agent-finops package); this corpus closes the design gap around carbon + multi-tenant attribution."
+
+  - slug: pod-finops-watch
+    pod: finops
+    personas: [atlas, gaia]
+    title: "FinOps function: biweekly watch on LLM cost, carbon-aware AI, usage-based pricing"
+    workflow: watch
+    input:
+      keywords: [llm cost tracking, carbon aware ai, finops llm, usage based pricing ai, multi tenant cost attribution]
+      window_days: 14
+    cadence: biweekly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-06-25T03:00:00+05:30
+    notes: []
+
+  # ========== WIKI-MEMORY-AGENT DESIGN (founder ask 2026-06-11) ==========
+  # Distinct from pod-research-knowledge-corpus: that one tells Athena WHAT
+  # to curate; this one tells us HOW to BUILD the agent system that does the
+  # curating. Targets the Karpathy compiler-memory pattern (Source -> Compiler
+  # -> Executable + Linter) embodied in llm-wiki + self-improving-agent +
+  # the existing pre-compaction-synthesis skill chain.
+  #
+  # Wiki confirms persona binding: Athena = wiki maintainer (slow/curated);
+  # Diploria = runtime memory lifecycle (fast/agent-emitted; reports to Athena).
+  # Both currently spec/latent; this research informs the buildout.
+  - slug: wiki-memory-agent-design
+    pod: research
+    personas: [athena, diploria]
+    title: "Wiki memory agent design: Karpathy compiler-memory + multi-agent wiki maintenance + self-improving memory loops 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Build-research lens (NOT curation lens): how should the tapixy wiki
+        memory agent system be ARCHITECTED? Source-Compiler-Executable
+        (Karpathy compiler memory) currently lives in ~/.claude/memory/tools/
+        wiki-and-self-improving-manual.md and is implemented as a chain of
+        sub-agents (wiki-ingestor, wiki-librarian, memory-analyst,
+        skill-extractor, wiki-linter). Athena owns the slow human-readable
+        wiki; Diploria owns runtime memory lifecycle (orphan detection,
+        link-rot, promotion / decay / archival, episodic-log fan-in). What
+        2024-2026 research informs this agent system? Cover Karpathy
+        compiler-memory pattern (and critiques), Cole Medin self-evolving
+        memory loops, agent-driven knowledge graph maintenance, vector
+        + symbolic hybrid memory (relevant to AGE + pgvector substrate),
+        promotion / decay heuristics, contradiction detection across
+        memory entries, automated orphan + dead-link repair, and the
+        synthesis-request pre-compaction discipline (already deployed
+        across tapixy + moksha).
+      seed_corpora:
+        - https://github.com/alirezarezvani/llm-wiki (canonical implementation)
+        - https://github.com/alirezarezvani/self-improving-agent (canonical implementation)
+        - "search: agentic knowledge graph maintenance 2024 2025"
+        - "search: self evolving agent memory compiler"
+        - "search: karpathy software 3.0 compiler memory"
+        - "search: agent memory promotion decay heuristic"
+        - "search: cole medin self evolving claude code memory"
+        - "search: hybrid vector symbolic agent memory"
+        - "Andy Matuschak evergreen notes — agentic angle"
+        - "search: pre compaction synthesis pattern LLM"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Founder ask 2026-06-11: 'the wiki memory agent needs to be added to the list'."
+      - "Dogfood note: tapixy + moksha already implement a working version (pre-compaction-synthesis skill + project synthesis-request flow). This corpus interrogates what's MISSING vs the state-of-art and what to harden next."
+      - "Downstream: feeds Athena + Diploria persona refinements + the planned wiki-memory-agent buildout (currently spec)."
+
+  # ========== FEYNMAN RESEARCH OFFICE (founder ask 2026-06-11) ==========
+  # New office/department: the Feynman-style multi-agent research SYSTEM
+  # itself as a department, not as a workflow tool. Today's awesome-rl run
+  # (7 agents, 351K tokens, 6:50) was a hand-fired one-off; the office
+  # institutionalises the pattern: manifest fetch -> 4 parallel researchers
+  # -> synthesis lead -> adversarial verifier -> brief + provenance delivery.
+  #
+  # Persona binding: Maya the Strategist (co-founder-strategist) is currently
+  # acting head because her skills_loaded already include deep-research,
+  # karpathy-coder, llm-wiki, self-improving-agent, dispatching-parallel-agents,
+  # adversarial-reviewer. ALL the Feynman-stage skills. Wiki entry:
+  # entities/maya-strategist.md.
+  #
+  # Wiki canonical office decomposition spec
+  # (specs/persona-office-decomposition-2026-06-08.md, Phase 1B v2) lists
+  # only 6 offices (Diploria, Athena, Acro, Aegis, Atlas, Hermes); no
+  # research office. This entry proposes Feynman Research as a 7th office
+  # at minimum; founder confirms head + sub-agent decomposition before
+  # implementation. Until then: Maya runs it.
+  - slug: feynman-research-office-design
+    pod: feynman-research
+    personas: [maya]
+    title: "Feynman Research Office design: multi-agent research department architecture + workflow institutionalisation 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Department-design lens: how should a multi-agent research office be
+        ARCHITECTED inside a multi-tenant agentic SaaS? Today's hand-fired
+        Feynman workflow (manifest + 4 researchers + synth + verify) is the
+        seed pattern. What does the 2024-2026 research say about:
+        (a) multi-agent research orchestration as a service,
+        (b) systematic literature review automation (PRISMA-as-code),
+        (c) adversarial verifier panel design (judge ensembles, refute-by-
+            default vs accept-by-default biases),
+        (d) provenance + citation discipline at machine scale (fabricated
+            arxiv ID detection, source verification, retraction tracking),
+        (e) research-on-research (meta-science) literature about how to
+            build the research function itself,
+        (f) Feynman-style explanation methods extended to brief generation
+            (the founder's "feynman style proper research" framing),
+        (g) institutionalising one-shot workflows as continuous departments
+            (cadence, quality gates, cost discipline, output review).
+        Output: a brief that recommends the persona structure (head + sub-
+        agents), the workflow harnesses to industrialise, the quality gates
+        per output, and the cost governance pattern (each fire is ~350K
+        tokens; the office runs many concurrently).
+      seed_corpora:
+        - "search: multi agent research orchestration 2024 2025"
+        - "search: prisma systematic literature review automation"
+        - "search: llm as judge ensemble research quality"
+        - "search: fabricated citation arxiv detection"
+        - "search: meta science research on research"
+        - "search: feynman technique brief generation llm"
+        - https://www.cochrane.org/ (systematic-review canon — methodology baseline)
+        - "this session's wf_4a2713a4-f49 journal as a primary source"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Founder ask 2026-06-11: 'i need a feynmann stle research agent its dept and office too'."
+      - "Acting head: Maya the Strategist (her loaded skills already cover all Feynman stages). Final office head + sub-agent roster awaits founder confirm."
+      - "Dogfood: this session is itself a primary source. wf_4a2713a4-f49 journal at C:/Users/ravih/.claude/projects/e--Dev/<session-id>/subagents/workflows/wf_4a2713a4-f49/journal.jsonl"
+      - "Reconciliation gap flagged: wiki specs/persona-office-decomposition-2026-06-08.md (Phase 1B v2) lists only 6 offices; this entry expands the canonical roster. Surface to founder for ratification."
+
+  - slug: feynman-research-office-watch
+    pod: feynman-research
+    personas: [maya]
+    title: "Feynman Research Office: monthly watch on systematic-review automation + LLM research orchestration"
+    workflow: watch
+    input:
+      keywords: [systematic literature review automation, multi agent research orchestration, llm as judge research, meta science]
+      window_days: 30
+    cadence: monthly
+    status: ready
+    priority: med
+    last_run: null
+    next_run: 2026-07-11T03:00:00+05:30
+    notes: []
+
+# =============================================================================
+# Output convention reminder for the runner:
+#   - <slug>.md          : final brief in outputs/
+#   - <slug>.provenance.md : sources consulted vs accepted vs rejected
+#   - .plans/<slug>.md   : planning artifact
+#   - .research/<slug>/* : researcher subagent outputs
+#   - .drafts/<slug>-*.md: intermediate drafts
+#
+# Pod / office taxonomy and persona placement (post-2026-06-11 corrections):
+#   executive            : cassandra
+#   finops (X-cutting)   : atlas, gaia                    (next to executive)
+#   architecture         : vitruvius
+#   build-dev            : iris, rufus, daedalus
+#   research             : athena, diploria               (Atlas moved to FinOps)
+#   marketing            : aurora, hermes
+#   insights             : hera
+#   security             : aegis                          (Gaia moved to FinOps)
+#   feynman-research     : maya (acting head)             (NEW; founder ask 2026-06-11)
+# (14 of 17 personas placed in this queue; remaining 5 unplaced WAITING founder pod
+# assignment: kalman-triager, mercury-closer, pythia-oracle, vesta-hearth +
+# one slot already used by maya as Feynman head. See office-pods-taxonomy.md
+# reconciliation note for the wiki spec gap.)
+#
+# Total queue size: 6 original topics + 18 pod-stream topics = 24 research streams.
+# Delivered: 1 (awesome-rl-agentic-search). Ready: 23. Fire cadence respects
+# cofounder cost gate (~350K subagent tokens per deep-research fire).
