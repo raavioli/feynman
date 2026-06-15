@@ -866,6 +866,57 @@ queue:
       - "Pillar stream 7. Feeds pillars-2026-06-15.md section 7."
       - "Founder ask 2026-06-15: 'recommended path for fundraising vs making it FOSS'."
 
+  - slug: ip-strategy-for-open-core-agentic-saas
+    pod: executive
+    personas: [maya, cassandra]
+    pillar: commercialisation-path
+    title: "IP strategy for a solo-founder bootstrapped Open Core agentic SaaS: what to protect, how, and the open/closed boundary 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Folded under the opencore-vs-foss-vs-vc family but run as its own
+        brief. Tapixy is solo-founder, bootstrapped, Open Core. Most of the
+        architecture (pillars-2026-06-15.md §5 battle-tested column) is
+        deliberately public/unprotectable. The real IP is the layer on top:
+        17-persona system + prompts + skill files + eval rubrics + the
+        wiki/SSOT knowledge corpus + canvas-weave visual concept + the
+        tapixy brand. Map each asset to its protection mechanism (copyright
+        auto / trade secret / trademark / design rights / EU sui generis
+        database right) and to the open/closed boundary. The open/closed
+        boundary IS the IP boundary: what you open-source is by-design
+        unprotected; what you keep closed is the protected set. Cover the
+        two mechanisms that make Open Core IP-safe: Contributor License
+        Agreement (relicense optionality, GitLab/Sentry move) + trademark
+        policy (open code, closed name, Grafana/Mozilla move). Cover INBOUND
+        IP risk: (1) who owns AI-generated code (Anthropic/OpenAI/Google ToS
+        analysis) for the "we own our IP" investor rep, (2) FOSS dependency
+        licence compatibility (a single AGPL dep can force-open the closed
+        core). Deliver: what to FILE, what to keep SECRET, what to IGNORE,
+        with cost + time-sensitivity per action. Refute the instinct to
+        patent software (utility patents rarely fit, expensive, slow,
+        require public disclosure that defeats trade-secret protection).
+      seed_corpora:
+        - "Heather Meeker writings on open-source licensing + IP"
+        - "Van Lindberg - Intellectual Property and Open Source (canonical book)"
+        - "Pamela Samuelson software IP scholarship"
+        - "EU Database Directive sui generis right"
+        - "Apache ICLA + GitLab CLA + DCO vs CLA debate"
+        - "trademark policy precedents: Grafana, Mozilla, Rust Foundation"
+        - "search: who owns AI-generated code copyright 2024 2025"
+        - "Anthropic + OpenAI + Google generative-AI terms of service IP ownership"
+        - "SSPL BSL Elastic License v2 as trade-secret-via-licence"
+        - "search: trade secret hygiene prompts corpus startup"
+        - "USPTO + WIPO software patent eligibility guidance"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Pillar stream 9 (IP). Feeds commercialisation-paths-2026-06-15.md new IP section + pillars-2026-06-15.md section 7."
+      - "Founder ask 2026-06-15: 'what is the IP here we should protect'. Folded under opencore family."
+      - "Strategic framing companion: c-level-agents:cs-general-counsel-advisor (evidence -> founder decision). Not legal advice."
+
   - slug: web-workers-and-worker-fleet-patterns
     pod: architecture
     personas: [vitruvius, rufus]
