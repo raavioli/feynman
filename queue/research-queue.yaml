@@ -641,6 +641,273 @@ queue:
     notes: []
 
 # =============================================================================
+# PILLAR STREAMS (added 2026-06-15 per founder ask: pillars for the new system)
+# =============================================================================
+# Each stream targets one architectural pillar that the 2026-06-15 pillars doc
+# (docs/architecture/pillars-2026-06-15.md) commits to. Founder request: research
+# each so the pillars survive adversarial review with refutation responses.
+
+  - slug: isometric-canvas-rendering-at-scale
+    pod: build-dev
+    personas: [daedalus, vitruvius]
+    pillar: visual-builder
+    title: "Isometric canvas rendering at scale: layered Canvas + spatial culling + LOD + WebGPU migration path 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Custom HTML5 Canvas (Icograms-inspired) is the Visual Builder layer
+        default per pillars-2026-06-15.md. Layered canvases + grid snap +
+        zoom-based culling + LOD. Production-grade isometric browser
+        rendering patterns + failure modes at 10k / 100k / 1M entity scale.
+        Cover: when to add PixiJS as rendering abstraction, when to migrate
+        to WebGPU, accessibility for canvas (screen reader fallback), zoom
+        level performance cliffs, depth-sort correctness pitfalls.
+      seed_corpora:
+        - https://icograms.com/ (canonical reference)
+        - https://pixijs.com/ (rendering abstraction comparison)
+        - "search: isometric canvas rendering at scale 2024 2025"
+        - "search: webgpu canvas migration browser game"
+        - "search: layered canvas spatial culling LOD"
+        - https://gameprogrammingpatterns.com/ (Nystrom canonical)
+        - https://www.gabrielgambetta.com/client-server-game-architecture.html
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Pillar stream 1. Feeds pillars-2026-06-15.md section 4.1 + 5."
+
+  - slug: colyseus-authoritative-multiplayer
+    pod: architecture
+    personas: [vitruvius]
+    pillar: world-state
+    title: "Colyseus + authoritative server + interest management + client prediction: production patterns 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        World State layer pillar: Colyseus + PostgreSQL with authoritative
+        server + interest management + client prediction + reconciliation.
+        Cover: Colyseus production case studies + failure modes, interest
+        management algorithms for zoom-based viewport, client-side
+        prediction + server reconciliation patterns (Glenn Fiedler canon),
+        Colyseus alternatives (Hathora, Nakama, custom WS), what happens
+        when the room count scales past Colyseus single-node default.
+      seed_corpora:
+        - https://docs.colyseus.io/
+        - https://gafferongames.com/ (Glenn Fiedler networking series, canonical)
+        - "search: colyseus production scale 2024 2025"
+        - "search: interest management area of interest multiplayer"
+        - "search: client side prediction server reconciliation"
+        - https://hathora.dev/blog (Colyseus competitor case studies)
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Pillar stream 2. Feeds pillars-2026-06-15.md section 5 (multiplayer row)."
+
+  - slug: component-based-object-model-event-bus
+    pod: architecture
+    personas: [vitruvius, rufus]
+    pillar: connection-layer
+    title: "Component-based object model + event bus + connection ports: ECS-inspired wiring patterns for agentic UIs 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Connection Layer pillar: every placed object is a first-class entity
+        with visual + state + connection ports + behaviors. ECS-inspired
+        lightweight component system + typed event bus. Cover: when to use
+        full ECS (bitECS, Unity ECS) vs lightweight component system, typed
+        port design (TypeScript discriminated unions, capability tokens),
+        event-bus patterns for agent attachment, MCP server binding to a
+        canvas object, failure isolation (one buggy object should not break
+        canvas). Refute: is ECS overkill for our scale? When does "wiring"
+        become spaghetti?
+      seed_corpora:
+        - https://github.com/NateTheGreatt/bitECS
+        - https://gameprogrammingpatterns.com/component.html
+        - https://www.dataorienteddesign.com/dodbook/ (Mike Acton canon)
+        - "search: entity component system typescript 2024 2025"
+        - "search: event bus typed ports agent wiring"
+        - "search: MCP server canvas object binding"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Pillar stream 3. Feeds pillars-2026-06-15.md section 4.2 + 5."
+
+  - slug: temporal-vs-bullmq-orchestration
+    pod: architecture
+    personas: [vitruvius, rufus]
+    pillar: agent-orchestration
+    title: "Temporal vs BullMQ: durable workflow vs queue worker patterns at small-team scale 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Agent Orchestration pillar: start with BullMQ; escalate to Temporal
+        when durability + retries + complex workflows justify the operational
+        cost. Cover: Temporal operational complexity at 2-person team scale
+        (cluster management, workflow versioning, replay debugging), BullMQ
+        scale ceilings (Redis backpressure, dead-letter queue patterns,
+        worker fleet management), when each fails first, hybrid patterns.
+        Refute the "BullMQ first then Temporal" path: does the migration
+        ever actually happen, or do teams stay stuck on BullMQ past its
+        breaking point?
+      seed_corpora:
+        - https://docs.temporal.io/
+        - https://docs.bullmq.io/
+        - "search: temporal production case studies 2024 2025"
+        - "search: bullmq scale limits redis"
+        - "search: durable workflow orchestration small team"
+        - https://temporal.io/blog (case studies)
+        - https://sidekiq.org/ (queue worker baseline comparison)
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Pillar stream 4. Feeds pillars-2026-06-15.md section 3 + 5 (orchestration rows)."
+
+  - slug: event-sourcing-cqrs-light-postgres
+    pod: architecture
+    personas: [vitruvius]
+    pillar: persistence
+    title: "Event sourcing + CQRS-light on PostgreSQL: world state durability + auditability patterns 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Persistence pillar: store world mutations as events in PostgreSQL;
+        derive current state on demand. CQRS-light (read projections without
+        full CQRS overhead). Cover: event store schema design on Postgres
+        (vs EventStoreDB / Marten / Axon), snapshot + replay performance at
+        10k / 100k / 1M event scale, event versioning + schema evolution,
+        projection rebuild strategies, when event sourcing becomes "event
+        soup". Refute: do we actually need event sourcing, or is a
+        transactional log + audit table enough?
+      seed_corpora:
+        - https://www.eventstore.com/event-sourcing
+        - https://martinfowler.com/eaaDev/EventSourcing.html
+        - https://github.com/message-db/message-db (Postgres event store)
+        - "search: event sourcing postgres production 2024 2025"
+        - "search: cqrs light read projection patterns"
+        - "search: event sourcing failure modes anti patterns"
+        - Vaughn Vernon "Implementing Domain-Driven Design"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: med
+    last_run: null
+    next_run: null
+    notes:
+      - "Pillar stream 5. Feeds pillars-2026-06-15.md section 5 (persistence row)."
+
+  - slug: spatial-partitioning-grid-vs-quadtree
+    pod: architecture
+    personas: [vitruvius, daedalus]
+    pillar: spatial-system
+    title: "Spatial partitioning: uniform grid vs quadtree vs hierarchical grid for canvas interest management 2024-2026"
+    workflow: lit
+    input:
+      framing: |
+        Spatial System pillar: uniform grid (start) or quadtree (scale).
+        Cover: when each pattern wins (entity density, zoom range, update
+        frequency), hierarchical grids as middle ground, quadtree update
+        cost on highly dynamic entities, R-trees as alternative, link with
+        Colyseus interest management on the server.
+      seed_corpora:
+        - https://gameprogrammingpatterns.com/spatial-partition.html
+        - "search: uniform grid vs quadtree dynamic entities"
+        - "search: spatial hashing game development"
+        - "search: r tree spatial query large scale"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: med
+    last_run: null
+    next_run: null
+    notes:
+      - "Pillar stream 6. Feeds pillars-2026-06-15.md section 5 (spatial row)."
+
+  - slug: opencore-vs-foss-vs-vc-business-model
+    pod: executive
+    personas: [cassandra, maya]
+    pillar: commercialisation-path
+    title: "Open Core + Hosted SaaS vs pure FOSS vs closed-source VC: business model failure-mode analysis 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Commercialisation pillar: Open Core + Hosted SaaS is the recommended
+        path. Cover: case studies of GitLab + Sentry + Grafana + Temporal +
+        n8n (winners) AND the failures (MongoDB SSPL pivot, ElasticSearch
+        AWS war, HashiCorp BSL pivot, Redis dual-licence drama). Sample-size
+        bias check: how many Open Core companies failed and why is rarely
+        publicised. What governance + licence structure survives the
+        cloud-provider extraction pattern? Practical: which licence (AGPL +
+        commercial dual, BSL with conversion to OSS, Elastic License v2,
+        Functional Source License)? What does the fundraising path look like
+        with each? Refute the Open Core consensus.
+      seed_corpora:
+        - "search: open core business model failure modes 2024 2025"
+        - "search: mongodb sspl elasticsearch licence pivot"
+        - "search: hashicorp bsl business source licence"
+        - https://opensource.com/article/19/9/business-source-license
+        - https://heavybit.com/library/ (developer-tools fund canon)
+        - "search: functional source license vs agpl commercial"
+        - "search: open core pricing developer tools saas 2024 2025"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Pillar stream 7. Feeds pillars-2026-06-15.md section 7."
+      - "Founder ask 2026-06-15: 'recommended path for fundraising vs making it FOSS'."
+
+  - slug: web-workers-and-worker-fleet-patterns
+    pod: architecture
+    personas: [vitruvius, rufus]
+    pillar: simulation-engine
+    title: "Web Workers (client) + Node.js worker fleet (server) for agent simulation + behavior execution at scale 2024-2026"
+    workflow: deepresearch
+    input:
+      framing: |
+        Simulation Engine layer pillar (pillars-2026-06-15.md §3 row 3, §6
+        background-workers row). Client uses Web Workers for offloading
+        simulation work off the main thread; server uses a Node.js worker
+        fleet for agent behavior execution. Founder gap-fix: §3 row 3 was
+        under-tested by the 7 P0 streams. Cover: Web Worker patterns for
+        canvas-adjacent simulation (OffscreenCanvas + Worker, shared
+        ArrayBuffer + SAB pitfalls, Atomics, message-passing throughput),
+        Node.js worker_threads vs cluster vs separate processes vs k8s pod
+        per agent, worker-fleet orchestration patterns (Bull workers vs
+        Temporal workers vs raw worker pool), pinning + memory leaks +
+        crash recovery, observability of worker fleets (per-worker OTEL),
+        cost economics of long-lived vs ephemeral workers. Disambiguate:
+        Web Workers (browser) vs Worker Threads (Node) vs Workers (BullMQ
+        consumers) vs Workflow Workers (Temporal SDK) - these are 4
+        distinct concepts that share the name.
+      seed_corpora:
+        - https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API
+        - https://nodejs.org/api/worker_threads.html
+        - "search: web workers offscreencanvas shared array buffer 2024 2025"
+        - "search: node.js worker_threads vs cluster vs k8s production"
+        - "search: bullmq worker pool memory leak crash recovery"
+        - "search: temporal worker tuning concurrency 2024 2025"
+        - https://nodesource.com/blog/worker-threads-nodejs/
+        - "search: agent simulation worker fleet observability otel"
+    cadence: once-with-quarterly-refresh
+    status: ready
+    priority: HIGH
+    last_run: null
+    next_run: null
+    notes:
+      - "Pillar stream 8. Feeds pillars-2026-06-15.md section 3 (Simulation Engine row) + section 6 (background-workers row)."
+      - "Added 2026-06-15 to fill §3 row 3 gap surfaced during section-coverage map. Disambiguates 4 distinct worker concepts."
+
+# =============================================================================
 # Output convention reminder for the runner:
 #   - <slug>.md          : final brief in outputs/
 #   - <slug>.provenance.md : sources consulted vs accepted vs rejected
@@ -663,6 +930,6 @@ queue:
 # one slot already used by maya as Feynman head. See office-pods-taxonomy.md
 # reconciliation note for the wiki spec gap.)
 #
-# Total queue size: 6 original topics + 18 pod-stream topics = 24 research streams.
-# Delivered: 1 (awesome-rl-agentic-search). Ready: 23. Fire cadence respects
+# Total queue size: 6 original topics + 18 pod-stream topics + 8 pillar streams = 32 research streams.
+# Delivered: 1 (awesome-rl-agentic-search). Ready: 31. Fire cadence respects
 # cofounder cost gate (~350K subagent tokens per deep-research fire).
